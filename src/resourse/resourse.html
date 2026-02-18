@@ -1,0 +1,24 @@
+<p>resourse works!</p>
+<input
+  type="text"
+  placeholder="Enter Resource Name"
+  class="border-1 rounded-xl px-3"
+  [(ngModel)]="firstName"
+/>
+
+<button (click)="addResourse()">Add Resource</button>
+
+<button (click)="navigateToSkills()">get Navigate to skills</button>
+
+<br>
+<br>
+
+<button (click)="handleIncrement()">Increment</button>
+{{counter |async}}
+<button (click)="handleDecrement()">Decrement</button>
+
+{{loading | async}}
+
+@for(item of category | async; track $index){
+  <li>{{item.title}}</li>
+}

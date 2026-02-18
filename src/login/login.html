@@ -1,0 +1,83 @@
+<!-- <p>login works!</p>
+
+<label>Username: {{ name | uppercase }}</label>
+<br />
+
+<h2>Login Form</h2> -->
+
+<!-- <input type="text" placeholder="Username" class="border-1 rounded-xl px-3" [(ngModel)]="name" /> -->
+<!-- (input)="onNameChange($event)" -->
+<!-- <br />
+
+<input
+  type="password"
+  placeholder="Password"
+  class="border-1 rounded-xl px-3"
+  [(ngModel)]="password"
+/> -->
+<!-- (input)="onPasswordChange($event)" -->
+<!-- <br />
+<button (click)="submit()">Submit</button>
+
+<app-otp-page
+  [username]="name"
+  (getOtp)="resetForm($event)"
+  *ngIf="password.length > 3"
+></app-otp-page> -->
+
+<!-- <h2>Login Form</h2>
+
+<form [formGroup]="loginForm" (ngSubmit)="submit()">
+  <input
+    type="text"
+    placeholder="UserName"
+    class="border-1 rounded-3xl px-3"
+    formControlName="name"
+  />
+  <br />
+
+  <input
+    type="password"
+    placeholder="Password"
+    class="border-1 rounded-xl px-3"
+    formControlName="password"
+  />
+  <br />
+
+  <button type="submit">Submit</button>
+</form>
+
+
+
+<app-otp-page
+  [username]="loginForm.get('name')?.value"
+  (getOtp)="resetForm($event)"
+  *ngIf="loginForm.get('password')?.value?.length > 3"
+></app-otp-page> -->
+
+<div>
+  <input
+    type="text"
+    [formField]="categoryForm.addName"
+    placeholder="Category Name"
+  />
+</div>
+
+@for (item of categoryForm.addName().errors(); track $index) {
+  <p>{{ item.message }}</p>
+}
+
+<div>
+  <input
+    type="text"
+    [formField]="categoryForm.urlHandler"
+    placeholder="URL Handler"
+  />
+</div>
+
+@for (item of categoryForm.urlHandler().errors(); track $index) {
+  <p>{{ item.message }}</p>
+}
+
+<button (click)="submit()">Submit</button>
+
